@@ -1,0 +1,12 @@
+workflow:
+  id: vision_workflow_en
+  name: English Vision Workflow
+  locale: en
+  start_node: user_profile_node
+  
+  # Sequential: Load profile → Load memory → Vision recognition → Response
+  topology:
+    user_profile_node: [memory_retrieval_node]
+    memory_retrieval_node: [vision_llm_en]
+    vision_llm_en: [response_node_en]
+    response_node_en: []

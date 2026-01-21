@@ -1,0 +1,32 @@
+{
+  "name": "agent-config",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server.js",
+    "prod": "npm run build && npm run start"
+  },
+  "dependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "ace-builds": "^1.32.3",
+    "cors": "^2.8.5",
+    "express": "^4.22.1",
+    "js-yaml": "^4.1.1",
+    "react": "^18.2.0",
+    "react-ace": "^10.1.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.3",
+    "reactflow": "^11.11.4"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.9",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^7.3.1"
+  }
+}

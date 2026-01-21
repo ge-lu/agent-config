@@ -1,0 +1,27 @@
+workflow:
+  id: en_companion_workflow
+  name: English Companion Workflow
+  locale: en
+  start_node: brain_llm_en
+  
+  topology:
+    # Phase 1: Brain_LLM decision → Parallel data preparation
+    brain_llm_en: [user_profile_node, memory_retrieval_node]
+    
+    # Phase 2: Data preparation → Merge to knowledge retrieval
+    user_profile_node: [knowledge_retrieval_node]
+    memory_retrieval_node: [knowledge_retrieval_node]
+    
+    # Phase 3: Knowledge retrieval → Router node
+    knowledge_retrieval_node: [agent_router_en]
+    
+    # Phase 4: Router node → Multiple Agent branches
+    agent_router_en: [life_agent_en, health_agent_en, companion_agent_en]
+    
+    # Phase 5: All Agents → Response processing
+    life_agent_en: [response_node_en]
+    health_agent_en: [response_node_en]
+    companion_agent_en: [response_node_en]
+    
+    # Phase 6: Response processing → Workflow end
+    response_node_en: []

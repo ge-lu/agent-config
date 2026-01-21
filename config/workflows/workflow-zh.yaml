@@ -1,0 +1,40 @@
+workflow:
+  id: zh_companion_workflow
+  name: 中文陪伴智能体工作流
+  locale: zh
+  start_node: brain_llm_zh
+  
+  # 纯拓扑关系定义
+  # 清晰可见：哪个Agent使用哪个知识库
+  topology:
+    # ==================== 第一阶段：Brain决策 + 并行数据准备 ====================
+    brain_llm_zh: [padding_response_node, user_profile_node, memory_retrieval_node]
+    
+    # 垫词输出（立即输出,无后续节点）
+    padding_response_node: []
+    
+    # ==================== 第二阶段：数据准备 → 路由 ====================
+    user_profile_node: [agent_router]
+    memory_retrieval_node: [agent_router]
+    
+    # ==================== 第三阶段：路由 → RAG节点或Agent ====================
+    # 路由节点根据 target_agent 决定走哪条分支
+    agent_router: [life_rag_node, health_rag_node, companion_agent_zh, safety_agent_zh, family_bridge_agent_zh, folklore_agent_zh, digital_tutor_agent_zh]
+    
+    # ==================== 第四阶段：RAG → Agent（有知识库的Agent） ====================
+    # 📚 生活知识库 → 生活Agent
+    life_rag_node: [life_agent_zh]
+    # 📚 健康知识库 → 健康Agent
+    health_rag_node: [health_agent_zh]
+    
+    # ==================== 第五阶段：所有Agent → 响应 ====================
+    life_agent_zh: [response_node]
+    health_agent_zh: [response_node]
+    companion_agent_zh: [response_node]
+    safety_agent_zh: [response_node]
+    family_bridge_agent_zh: [response_node]
+    folklore_agent_zh: [response_node]
+    digital_tutor_agent_zh: [response_node]
+    
+    # ==================== 第六阶段：响应处理 → 流程结束 ====================
+    response_node: []

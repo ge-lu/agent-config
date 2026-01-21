@@ -1,0 +1,230 @@
+instances:
+  - id: brain_llm_zh
+    type: LLM
+    model: qwen-turbo
+    prompt: classpath:/prompts/zh/brain_router_zh.st
+    modalities:
+      - image
+    temperature: 0.6
+    json_output: true
+    max_tokens: 3500
+    locale: zh
+  - id: brain_llm_en
+    type: LLM
+    model: qwen-turbo
+    prompt: classpath:/prompts/en/brain_router_en.st
+    modalities:
+      - text
+    temperature: 0
+    json_output: true
+    max_tokens: 150
+    locale: en
+  - id: vision_llm_zh
+    type: LLM
+    model: qwen-vl-plus
+    prompt: classpath:/prompts/zh/vision_zh.st
+    modalities:
+      - image
+      - text
+    temperature: 0.7
+    max_tokens: 4096
+    locale: zh
+  - id: vision_llm_en
+    type: LLM
+    model: qwen-vl-plus
+    prompt: classpath:/prompts/en/vision_en.st
+    modalities:
+      - image
+      - text
+    temperature: 0.7
+    max_tokens: 4096
+    locale: en
+  - id: user_profile_node
+    type: CODE_EXECUTION
+    instance: UserProfileNode
+    locale: zh
+  - id: memory_retrieval_node
+    type: MEMORY_RETRIEVAL
+    instance: MemoryRetrievalNode
+    locale: zh
+    borderColor: '#ffffff'
+  - id: life_rag_node
+    type: KNOWLEDGE_RETRIEVAL
+    instance: KnowledgeRetrievalNode
+    knowledge_base_ids:
+      - 347aafdeda5f11f0ad940242ac1a0007
+    locale: zh
+  - id: health_rag_node
+    type: KNOWLEDGE_RETRIEVAL
+    instance: KnowledgeRetrievalNode
+    knowledge_base_ids:
+      - 347aafdeda5f11f0ad940242ac1a0007
+    locale: zh
+  - id: padding_response_node
+    type: RESPONSE
+    instance: PaddingResponseNode
+    locale: zh
+  - id: agent_router
+    type: ROUTER
+    source_node: brain_llm_zh
+    decision_key: target_agent
+    routes:
+      life_agent_zh: life_rag_node
+      health_agent_zh: health_rag_node
+      companion_agent_zh: companion_agent_zh
+      safety_agent_zh: safety_agent_zh
+      family_bridge_agent_zh: family_bridge_agent_zh
+      folklore_agent_zh: folklore_agent_zh
+      digital_tutor_agent_zh: digital_tutor_agent_zh
+    locale: zh
+  - id: agent_router_en
+    type: ROUTER
+    source_node: brain_llm_en
+    decision_key: target_agent
+    routes:
+      life_agent_en: life_agent_en
+      health_agent_en: health_agent_en
+      companion_agent_en: companion_agent_en
+    locale: en
+  - id: life_agent_zh
+    type: AGENT
+    intent_key: life_agent_zh
+    router_description: 用于处理全方位的生活出行查询，包括天气查询、航班动态、火车票务、导航路线等实时信息服务。11111
+    model: deepseek-chat
+    prompt: classpath:/prompts/zh/life_en.st
+    tools:
+      - '1111'
+      - tavily_search
+      - tavily_extract
+      - tavily_crawl
+      - tavily_map
+      - get_stations_code_in_city
+      - get_station_code_of_citys
+      - get_station_code_by_names
+      - get_tickets
+      - get_train_route_stations
+      - maps_geo
+      - maps_weather
+    temperature: 0.6
+    max_tokens: 40960
+    modalities:
+      - text
+      - image
+    locale: zh
+    borderColor: '#d97706'
+  - id: health_agent_zh
+    type: AGENT
+    intent_key: health_agent_zh
+    router_description: 处理医疗健康咨询，包括症状分析、疾病解释和用药建议。
+    model: deepseek-chat
+    prompt: classpath:/prompts/zh/health_zh.st
+    tools: []
+    temperature: 0.7
+    max_tokens: 4096
+    modalities:
+      - text
+    locale: zh
+  - id: companion_agent_zh
+    type: AGENT
+    intent_key: companion_agent_zh
+    router_description: 处理日常家常闲聊与情感陪伴，包括问候、聊天和情绪疏导。
+    model: deepseek-chat
+    prompt: classpath:/prompts/zh/companion_zh.st
+    tools: []
+    temperature: 0.7
+    max_tokens: 4096
+    modalities:
+      - text
+    locale: zh
+  - id: safety_agent_zh
+    type: AGENT
+    intent_key: safety_agent_zh
+    router_description: 处理老人紧急安全事件，包括跌倒检测确认与反电信诈骗干预。
+    model: deepseek-chat
+    prompt: classpath:/prompts/zh/safety_zh.st
+    tools: []
+    temperature: 0.7
+    max_tokens: 4096
+    modalities:
+      - text
+    locale: zh
+  - id: family_bridge_agent_zh
+    type: AGENT
+    intent_key: family_bridge_agent_zh
+    router_description: 处理家庭亲情连接，包括接收子女消息和建议发起视频通话。
+    model: deepseek-chat
+    prompt: classpath:/prompts/zh/family_bridge_zh.st
+    tools: []
+    temperature: 0.7
+    max_tokens: 4096
+    modalities:
+      - text
+    locale: zh
+  - id: folklore_agent_zh
+    type: AGENT
+    intent_key: folklore_agent_zh
+    router_description: 提供今日公历、农历日期查询，以及黄历宜忌和节气信息。
+    model: deepseek-chat
+    prompt: classpath:/prompts/zh/folklore_zh.st
+    tools:
+      - get_tung_shing
+    temperature: 0.7
+    max_tokens: 4096
+    modalities:
+      - text
+    locale: zh
+  - id: digital_tutor_agent_zh
+    type: AGENT
+    intent_key: digital_tutor_agent_zh
+    router_description: 处理手机及电子设备的操作教学，提供分步骤的耐心指导。
+    model: deepseek-chat
+    prompt: classpath:/prompts/zh/digital_tutor_zh.st
+    tools: []
+    temperature: 0.7
+    max_tokens: 4096
+    modalities:
+      - text
+    locale: zh
+  - id: life_agent_en
+    type: AGENT
+    intent_key: life_agent_en
+    model: deepseek-chat
+    prompt: classpath:/prompts/en/life_en.st
+    tools:
+      - google_maps_search
+      - tavily_search
+    temperature: 0.7
+    max_tokens: 4096
+    modalities:
+      - text
+    locale: en
+  - id: health_agent_en
+    type: AGENT
+    intent_key: health_agent_en
+    model: deepseek-chat
+    prompt: classpath:/prompts/en/health_en.st
+    tools: []
+    temperature: 0.7
+    max_tokens: 4096
+    modalities:
+      - text
+    locale: en
+  - id: companion_agent_en
+    type: AGENT
+    intent_key: companion_agent_en
+    model: deepseek-chat
+    prompt: classpath:/prompts/en/companion_en.st
+    tools: []
+    temperature: 0.7
+    max_tokens: 4096
+    modalities:
+      - text
+    locale: en
+  - id: response_node
+    type: RESPONSE
+    instance: ResponseNode
+    locale: zh
+  - id: response_node_en
+    type: RESPONSE
+    instance: ResponseNode
+    locale: en
