@@ -23,6 +23,11 @@ export const LoginPage = () => {
             return;
         }
 
+        if (username !== 'binarysee' || password !== 'binarysee@2026') {
+            setError('账号或密码错误');
+            return;
+        }
+
         setIsLoading(true);
         try {
             const success = await login(username, password);
